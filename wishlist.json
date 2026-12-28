@@ -1,0 +1,36 @@
+{
+  "watches": [
+    {
+      "name": "Casio W-218HC-8AVDF",
+      "enabled": true
+    },
+    {
+      "name": "Casio MRW-200H-1BVDF",
+      "enabled": true
+    },
+    {
+      "name": "Casio MRW-200H-1EVDF",
+      "enabled": true
+    },
+    {
+      "name": "Casio W-218H",
+      "enabled": true
+    },
+    {
+      "name": "Casio F-91W",
+      "enabled": true
+    },
+    {
+      "name": "Casio AE-1200WHD",
+      "enabled": true
+    },
+    {
+      "name": "Casio A158WA",
+      "enabled": true
+    },
+    {
+      "name": "Casio MWA-100H",
+      "enabled": true
+    }
+  ]
+}
