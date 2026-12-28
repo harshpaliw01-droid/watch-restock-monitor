@@ -10,35 +10,17 @@ STATE_FILE = Path("state.json")
 
 
 def load_json(path):
-    if not path.exists():
-        raise FileNotFoundError(f"Missing file: {path}")
-
     with path.open("r", encoding="utf-8") as file:
         return json.load(file)
 
 
-def validate_wishlist(data):
-    if not isinstance(data, dict):
-        raise ValueError("Wishlist must be a JSON object.")
+def save_json(path, data):
+    temporary = path.with_suffix(".tmp")
 
-    watches = data.get("watches")
+    with temporary.open("w", encoding="utf-8") as file:
+        json.dump(data, file, indent=2)
 
-    if not isinstance(watches, list):
-        raise ValueError("'watches' must be a list.")
-
-    for watch in watches:
-        if not isinstance(watch, dict):
-            raise ValueError("Each watch must be an object.")
-
-        if not watch.get("name"):
-            raise ValueError("A watch is missing its name.")
-
-        if not isinstance(watch.get("enabled"), bool):
-            raise ValueError(
-                f"Invalid enabled value for {watch['name']}"
-            )
-
-    return watches
+    temporary.replace(path)
 
 
 def send_telegram_message(message):
@@ -63,53 +45,26 @@ def send_telegram_message(message):
     if not result.get("ok"):
         raise RuntimeError("Telegram notification failed.")
 
-    print("Telegram notification sent.")
-
 
 def main():
     wishlist = load_json(WISHLIST_FILE)
-    watches = validate_wishlist(wishlist)
     state = load_json(STATE_FILE)
 
-    if not isinstance(state, dict):
-        raise ValueError("State file must contain a JSON object.")
+    watches = wishlist.get("watches", [])
 
-    enabled = [w for w in watches if w["enabled"]]
-    paused = [w for w in watches if not w["enabled"]]
-
-    lines = [
-        "✅ Watch Restock Monitor",
-        "",
-        "Configuration check completed.",
-        "",
-        f"Total watches: {len(watches)}",
-        f"Enabled watches: {len(enabled)}",
-        f"Paused watches: {len(paused)}",
-        ""
+    enabled = [
+        watch for watch in watches
+        if watch.get("enabled") is True
     ]
 
-    for watch in enabled:
-        retailers = watch.get("retailers", {})
-        retailer_names = ", ".join(retailers.keys())
+    print(f"Enabled watches: {len(enabled)}")
+    print("Notification preference: back in stock only")
+    print("Stock data source: not connected")
+    print("No live stock checks performed.")
 
-        lines.append(f"⌚ {watch['name']}")
-
-        if retailer_names:
-            lines.append(f"   Saved sources: {retailer_names}")
-        else:
-            lines.append("   No product links saved yet.")
-
-    lines.extend([
-        "",
-        f"Saved state entries: {len(state.get('watches', {}))}",
-        "",
-        "⚠️ Stock checking is not active.",
-        "This run validates your wishlist and configuration only."
-    ])
-
-    message = "\n".join(lines)
-    print(message)
-    send_telegram_message(message)
+    # Preserve existing state without inventing availability.
+    state.setdefault("watches", {})
+    save_json(STATE_FILE, state)
 
 
 if __name__ == "__main__":
