@@ -3,6 +3,8 @@ name: Watch Restock Monitor
 
 on:
   workflow_dispatch:
+  schedule:
+    - cron: "0 */6 * * *"
 
 permissions:
   contents: read
@@ -20,7 +22,7 @@ jobs:
         with:
           python-version: "3.x"
 
-      - name: Test Telegram notification
+      - name: Run watch monitor
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
