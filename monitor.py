@@ -66,7 +66,7 @@ def main():
     state.setdefault("watches", {})
     save_json(STATE_FILE, state)
 
-    send_telegram_message("✅ Watch Restock Monitor: Telegram connection successful!")
+    send_telegram_message()
 
 if __name__ == "__main__":
     main()
