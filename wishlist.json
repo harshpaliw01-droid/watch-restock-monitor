@@ -1,9 +1,15 @@
 {
   "watches": [
     {
-      "name": "Casio W-218HC-8AVDF",
-      "enabled": true
-    },
+  "name": "Casio W-218HC-8AVDF",
+  "enabled": true,
+  "retailers": {
+    "flipkart": {
+      "url": "https://www.flipkart.com/casio-w-218hc-8avdf-youth-digital-watch-men-women/p/itm709e6e80a490e",
+      "product_id": "WATGGYRQJTHENBDB"
+    }
+  }
+},
     {
       "name": "Casio MRW-200H-1BVDF",
       "enabled": true
